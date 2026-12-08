@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://wei1212wei.github.io/tw-freelance-calc/sitemap.xml
