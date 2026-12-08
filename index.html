@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="google-site-verification" content="dQfvW0-J3gf3g9Vd3xlueJUi4YdDvROWxrZ1tHtJ8Y4" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 台灣接案報價、勞報單扣繳 10% 與二代健保 2.11% 實拿計算機（含反推報價）</title>
+  <meta name="description" content="免費純瀏覽器台灣自由接案計算機：一鍵試算勞務報酬單 10% 代扣稅、二代健保補充保費 2.11%（支援職業工會免扣）、5% 營業稅發票、實拿時薪，以及「想實拿 X 元該報價多少」反推功能。" />
+  <link rel="canonical" href="https://wei1212wei.github.io/tw-freelance-calc/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta property="og:title" content="2026 台灣接案勞報單扣繳與二代健保實拿計算機（免費免登入）" />
+  <meta property="og:description" content="輸入報價秒算 10% 所得稅代扣、2.11% 二代健保、實拿金額與時薪，還可反推「想實拿多少該報價多少」。" />
+  <meta property="og:url" content="https://wei1212wei.github.io/tw-freelance-calc/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "台灣接案勞報單扣繳與二代健保實拿計算機",
+    "inLanguage": "zh-Hant-TW",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "url": "https://wei1212wei.github.io/tw-freelance-calc/",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "台灣個人接案勞務報酬單滿多少錢會預扣 10% 所得稅與 2.11% 二代健保？",
+        "acceptedAnswer": { "@type": "Answer", "text": "一般執行業務或稿費單次給付達 NT$20,010 以上需預扣 10% 所得稅（次年報稅多退少補）；單次給付達 NT$20,000 以上需扣 2.11% 二代健保補充保費，但若已投保職業工會並提供在保證明即可免扣二代健保。" }
+      },
+      {
+        "@type": "Question",
+        "name": "接海外客戶案子（如美國、日本匯款）需要被預扣 10% 嗎？",
+        "acceptedAnswer": { "@type": "Answer", "text": "海外公司並非台灣境內扣繳單位，匯款時通常不會預扣 10% 所得稅或二代健保，但接案者仍需保留匯款水單與合約紀錄，依法於年度報稅時自行申報。" }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root { --bg:#070b14; --card:#10182b; --border:#243254; --text:#eef2ff; --muted:#94a3c8; --emerald:#10b981; --amber:#f59e0b; --indigo:#6366f1; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; line-height:1.65; }
+    .wrap { max-width:980px; margin:0 auto; padding:0 18px; }
+    header { padding:16px 0; border-bottom:1px solid #18233e; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+    .brand { font-weight:800; font-size:17px; color:#fff; text-decoration:none; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; padding:9px 15px; border-radius:9px; font-weight:700; font-size:13.5px; text-decoration:none; border:1px solid transparent; cursor:pointer; }
+    .btn-primary { background:linear-gradient(135deg,#10b981,#2563eb); color:#fff; }
+    .btn-amber { background:linear-gradient(135deg,#f59e0b,#ea580c); color:#0f172a; }
+    .btn-ghost { background:var(--card); color:var(--text); border-color:var(--border); }
+    .hero { text-align:center; padding:38px 0 22px; }
+    h1 { margin:0 0 10px; font-size:clamp(24px,4vw,38px); line-height:1.25; }
+    .grad { background:linear-gradient(135deg,#34d399,#fbbf24); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .lead { max-width:680px; margin:0 auto; color:var(--muted); font-size:15px; }
+    .tabs { display:flex; gap:8px; justify-content:center; margin:20px 0 18px; flex-wrap:wrap; }
+    .tab { padding:9px 18px; border-radius:999px; background:var(--card); border:1px solid var(--border); color:var(--muted); font-weight:700; cursor:pointer; font-size:14px; }
+    .tab.active { background:linear-gradient(135deg,#10b981,#2563eb); color:#fff; border-color:transparent; }
+    .grid { display:grid; grid-template-columns:360px 1fr; gap:18px; margin-bottom:34px; }
+    @media (max-width:820px){ .grid { grid-template-columns:1fr; } }
+    .panel { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px; }
+    .panel h2 { margin:0 0 14px; font-size:16px; color:#fde68a; }
+    label.f { display:block; margin-bottom:13px; font-size:13.5px; color:var(--muted); }
+    input[type=number], select { width:100%; margin-top:5px; background:#090e1c; border:1px solid var(--border); color:#fff; padding:10px 12px; border-radius:8px; font-size:15px; }
+    .chk { display:flex; align-items:center; gap:8px; font-size:13.5px; color:#dbeafe; margin:12px 0; cursor:pointer; }
+    .stats { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-bottom:16px; }
+    @media (max-width:520px){ .stats { grid-template-columns:1fr; } }
+    .stat { background:#090e1c; border:1px solid var(--border); border-radius:12px; padding:15px; }
+    .stat .k { font-size:12.5px; color:var(--muted); }
+    .stat .v { font-size:26px; font-weight:800; margin-top:4px; color:#34d399; }
+    .stat .v.amber { color:#fbbf24; }
+    .stat .v.red { color:#fda4af; }
+    .stat .v.blue { color:#93c5fd; }
+    .tip { background:rgba(16,185,129,.1); border:1px solid rgba(16,185,129,.35); border-radius:10px; padding:12px 14px; font-size:13px; color:#d1fae5; margin-bottom:16px; }
+    .cta-card { background:linear-gradient(135deg,rgba(245,158,11,.15),rgba(16,24,43,.96)); border:1px solid #d97706; border-radius:14px; padding:20px; margin-bottom:32px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; }
+    .faq { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px; margin-bottom:36px; }
+    .faq h2 { margin-top:0; font-size:19px; color:#fde68a; }
+    .faq h3 { font-size:15px; color:#93c5fd; margin:16px 0 4px; }
+    .faq p { margin:0; font-size:14px; color:var(--muted); }
+    footer { border-top:1px solid #18233e; padding:22px 0 36px; font-size:13px; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+    footer a { color:#93c5fd; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a href="#" class="brand">🧮 台灣接案實拿計算機 2026</a>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a href="https://famous-selkie-e25bf2.netlify.app" target="_blank" rel="noopener" class="btn btn-primary">免費開 PDF 報價單</a>
+        <a href="https://weiwave3.gumroad.com/l/dpxrvc" target="_blank" rel="noopener" class="btn btn-ghost">免費 $0 接案檢查表</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1>台灣接案<span class="grad">勞報單扣繳 &amp; 二代健保</span>實拿計算機</h1>
+      <p class="lead">100% 瀏覽器本機運算、免註冊登入。秒算 10% 所得稅代扣、2.11% 二代健保補充保費、5% 發票營業稅與實際時薪，還支援<strong>「想實拿多少，該報價多少」</strong>反推模式。</p>
+    </section>
+
+    <div class="tabs">
+      <button id="tab-fwd" class="tab active" type="button">正向試算：輸入報價 → 算實拿金額</button>
+      <button id="tab-rev" class="tab" type="button">反推報價：輸入想實拿 → 算建議報價</button>
+    </div>
+
+    <section class="grid">
+      <div class="panel">
+        <h2 id="input-heading">1. 輸入專案報價條件</h2>
+        <label class="f"><span id="amt-label">專案報價金額（NT$）</span>
+          <input id="amount" type="number" min="0" step="500" value="30000" />
+        </label>
+        <label class="f">接案收款身分與方式
+          <select id="mode">
+            <option value="personal_tw">個人接案（台灣公司／開勞務報酬單）</option>
+            <option value="company_vat">工作室／公司行號（開立三聯式發票 +5% 營業稅）</option>
+            <option value="overseas">海外客戶匯款（美國／日本／Wise，免境內預扣）</option>
+          </select>
+        </label>
+        <label class="chk" id="union-wrap">
+          <input id="union" type="checkbox" /> 我有投保<strong>職業工會</strong>並可附在保證明（免扣 2.11% 二代健保）
+        </label>
+        <label class="f">預估總投入工時（小時，選填用來算實拿時薪）
+          <input id="hours" type="number" min="0" step="1" value="20" />
+        </label>
+      </div>
+
+      <div class="panel">
+        <h2 id="out-heading">2. 試算結果（2026 台灣實務參考）</h2>
+        <div class="stats">
+          <div class="stat">
+            <div class="k" id="k-main">實際入帳淨額（實拿）</div>
+            <div class="v" id="v-main">NT$26,367</div>
+          </div>
+          <div class="stat">
+            <div class="k" id="k-second">客戶實際支付總額</div>
+            <div class="v amber" id="v-second">NT$30,000</div>
+          </div>
+          <div class="stat">
+            <div class="k">預扣所得稅 10%（≥ NT$20,010 起扣）</div>
+            <div class="v red" id="v-tax">NT$3,000</div>
+          </div>
+          <div class="stat">
+            <div class="k">二代健保補充保費 2.11%（≥ NT$20,000）</div>
+            <div class="v red" id="v-nhi">NT$633</div>
+          </div>
+        </div>
+        <div class="stats" style="margin-bottom:14px;">
+          <div class="stat">
+            <div class="k">換算實拿時薪</div>
+            <div class="v blue" id="v-hourly">NT$1,318 / 時</div>
+          </div>
+          <div class="stat">
+            <div class="k" id="k-extra">本次預扣總比例</div>
+            <div class="v blue" id="v-extra">12.11%</div>
+          </div>
+        </div>
+        <div class="tip" id="tip-box">
+          💡 <strong>實務省錢提醒：</strong>單次給付達 NT$20,010 才會預扣 10% 所得稅（明年五月綜合所得稅申報時多退少補）；若拆期（例如 50% 訂金＋50% 尾款各 NT$15,000），每次未達門檻可減少當下現金流預扣壓力（仍須依法併入年度所得申報）。
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a href="https://famous-selkie-e25bf2.netlify.app" target="_blank" rel="noopener" class="btn btn-primary">🧾 直接用 InvoiceLocal 開免費無浮水印 PDF 報價單</a>
+          <a href="https://weiwave3.gumroad.com/l/dpxrvc" target="_blank" rel="noopener" class="btn btn-ghost">🎁 免費 $0 下載接案防踩雷 10 項檢查表</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-card">
+      <div style="max-width:600px;">
+        <strong style="font-size:17px;color:#fde68a;">不想再遇到無限改稿、需求膨脹與拖款？</strong>
+        <p style="margin:6px 0 0;font-size:13.5px;color:#e2e8f0;">
+          直接帶走 <strong>Freelancer Business-in-a-Box Kit（EN + 繁體中文台灣實戰包）</strong>：內含台灣委任承攬合約範本、防需求膨脹 SOW、10 組 LINE／Email 報價防殺價與催款腳本、以及 2026 接案收支與二代健保自動公式 Excel 表。
+        </p>
+      </div>
+      <a href="https://weiwave3.gumroad.com/l/biakcp/LAUNCH25" target="_blank" rel="noopener" class="btn btn-amber">75 折領取完整實戰包 — $14.25（LAUNCH25）→</a>
+    </section>
+
+    <section class="faq">
+      <h2>台灣接案勞報單與二代健保常見問題</h2>
+      <h3>1. 單次給付剛好 NT$20,000 會被扣 10% 所得稅嗎？</h3>
+      <p>依規定每次應扣繳稅額不超過 NT$2,000 者免予扣繳，因此執行業務／稿費 10% 扣繳的實務起扣點是 <strong>NT$20,010</strong>；但二代健保補充保費（2.11%）的起扣點是 <strong>NT$20,000（含）</strong>。</p>
+      <h3>2. 已經在職業工會加保，還要被扣 2.11% 二代健保嗎？</h3>
+      <p>不用！只要請款時附上職業工會開立的「在保證明」影本給發案公司，依健保署規定即可免扣 2.11% 補充保費。</p>
+      <h3>3. 預扣的 10% 所得稅是直接被沒收嗎？</h3>
+      <p>不是，它只是先預繳給國稅局。隔年 5 月申報個人綜合所得稅時，系統會自動把去年被預扣的 10% 計入已繳稅額，多退少補。</p>
+      <p style="margin-top:14px;font-size:12.5px;color:#64748b;">※ 免責聲明：本工具依據台灣常見個人執行業務／稿費勞務報酬扣繳實務設計，僅供報價估算參考，不構成正式稅務或法律意見；稅率與門檻如遇法規調整，請以國稅局與健保署最新公告為準。</p>
+    </section>
+
+    <footer>
+      <span>© 2026 LocalFirst Indie Studio • 100% 本機計算、不上傳任何金額資料</span>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <a href="https://famous-selkie-e25bf2.netlify.app" target="_blank" rel="noopener">InvoiceLocal 免費 PDF 報價單</a>
+        <a href="https://github.com/wei1212wei/taiwan-freelance-checklist" target="_blank" rel="noopener">GitHub 防踩雷手冊</a>
+        <a href="https://magenta-kitten-37c332.netlify.app/guides/zh/" target="_blank" rel="noopener">全部繁中獨立開發指南</a>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module">
+    import { calculateForward, calculateReverseQuote } from "./calc.js";
+
+    let calcMode = "fwd";
+    const $ = (id) => document.getElementById(id);
+    const fmt = (n) => "NT$" + Math.round(n).toLocaleString("zh-TW");
+
+    function update() {
+      const val = Number($("amount").value) || 0;
+      const mode = $("mode").value;
+      const hasUnionExemption = $("union").checked;
+      const hours = Number($("hours").value) || 0;
+
+      $("union-wrap").style.display = mode === "personal_tw" ? "flex" : "none";
+
+      let res;
+      if (calcMode === "fwd") {
+        $("amt-label").textContent = mode === "company_vat" ? "未稅專案報價金額（NT$）" : "專案報價金額（NT$）";
+        $("k-main").textContent = "實際入帳淨額（實拿）";
+        $("k-second").textContent = mode === "company_vat" ? "含稅 5% 客戶應付總額" : "專案報價總額";
+        res = calculateForward({ grossAmount: val, mode, hasUnionExemption, hours });
+        $("v-main").textContent = fmt(res.netTakeHome);
+        $("v-second").textContent = fmt(res.clientPays);
+      } else {
+        $("amt-label").textContent = "你想「實際入帳淨拿」多少？（NT$）";
+        $("k-main").textContent = "建議最低報價金額";
+        $("k-second").textContent = "扣繳後實際實拿金額";
+        res = calculateReverseQuote({ targetNet: val, mode, hasUnionExemption });
+        res.effectiveHourly = hours > 0 ? Math.round(res.netTakeHome / hours) : 0;
+        $("v-main").textContent = fmt(res.gross);
+        $("v-second").textContent = fmt(res.netTakeHome);
+      }
+
+      $("v-tax").textContent = mode === "company_vat" ? ("+" + fmt(res.vatAdded) + " 營業稅") : fmt(res.taxWithheld);
+      $("v-nhi").textContent = fmt(res.nhiWithheld);
+      $("v-hourly").textContent = hours > 0 ? (fmt(res.effectiveHourly) + " / 時") : "請填工時";
+      $("k-extra").textContent = mode === "company_vat" ? "營業稅率（外加）" : "本次預扣總比例";
+      $("v-extra").textContent = mode === "company_vat" ? "5.00%" : ((res.totalDeductionRate * 100).toFixed(2) + "%");
+    }
+
+    $("tab-fwd").addEventListener("click", () => {
+      calcMode = "fwd";
+      $("tab-fwd").classList.add("active");
+      $("tab-rev").classList.remove("active");
+      update();
+    });
+    $("tab-rev").addEventListener("click", () => {
+      calcMode = "rev";
+      $("tab-rev").classList.add("active");
+      $("tab-fwd").classList.remove("active");
+      update();
+    });
+    ["amount", "mode", "union", "hours"].forEach((id) => $(id).addEventListener("input", update));
+    ["mode", "union"].forEach((id) => $(id).addEventListener("change", update));
+    update();
+  </script>
+</body>
+</html>
