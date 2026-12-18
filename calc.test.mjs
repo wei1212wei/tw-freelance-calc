@@ -43,3 +43,49 @@ test("reverse quote computes exact minimum gross so net >= targetNet", () => {
   const oneLess = calculateForward({ grossAmount: rev.gross - 1, mode: "personal_tw", hasUnionExemption: false });
   assert.ok(oneLess.netTakeHome < 30000);
 });
+
+test("tax fractions, NHI half dollars, and the single-payment cap", () => {
+  const calc = grossAmount => calculateForward({ grossAmount });
+  assert.equal(calc(20009).taxWithheld, 0);
+  assert.equal(calc(20010).taxWithheld, 2001);
+  assert.equal(calc(30005).taxWithheld, 3000);
+  assert.equal(calc(105000).nhiWithheld, 2216);
+  assert.equal(calc(11000000).nhiWithheld, 211000);
+  const high = calculateReverseQuote({ targetNet: 10000000 });
+  assert.equal(high.gross, 11345555);
+  assert.equal(high.netTakeHome, 10000000);
+  assert.equal(calc(high.gross - 1).netTakeHome, 9999999);
+});
+
+test("reverse quotes find the first solution even when net pay drops", () => {
+  for (const mode of ["personal_tw", "part_time_tw"]) {
+    for (const hasUnionExemption of [false, true]) {
+      const options = { mode, paymentYear: 2026, hasUnionExemption, hours: 10 };
+      const targets = [0, 19578, 19999, 20000, 20009, 20010, 29499, 29500, 30000, 88591, 90500, 90501, 100000];
+      let i = 0;
+      for (let grossAmount = 0; grossAmount <= 120000 && i < targets.length; grossAmount++) {
+        const actual = calculateForward({ ...options, grossAmount });
+        while (i < targets.length && actual.netTakeHome >= targets[i]) {
+          const result = calculateReverseQuote({ ...options, targetNet: targets[i++] });
+          assert.equal(result.gross, grossAmount);
+          assert.equal(result.effectiveHourly, actual.effectiveHourly);
+        }
+      }
+      assert.equal(i, targets.length);
+    }
+  }
+});
+
+test("part-time salary, invoicing and overseas assumptions stay separate", () => {
+  const part = (paymentYear, grossAmount) => calculateForward({ mode: "part_time_tw", paymentYear, grossAmount });
+  assert.equal(part(2025, 90000).taxWithheld, 4500);
+  assert.equal(part(2026, 45000).netTakeHome, 44050);
+  assert.equal(part(2027, 30000).nhiWithheld, 0);
+  assert.equal(part(2027, 30900).nhiWithheld, 652);
+  assert.equal(part(2027, 90500).taxWithheld, 0);
+  assert.equal(part(2027, 90501).taxWithheld, 4525);
+  assert.throws(() => part(2028, 90000), RangeError);
+  assert.equal(calculateReverseQuote({ mode: "company_vat", targetNet: 50010 }).clientPays, 52511);
+  assert.equal(calculateReverseQuote({ mode: "overseas", targetNet: 30000 }).gross, 30000);
+  assert.throws(() => calculateReverseQuote({ targetNet: Infinity }), RangeError);
+});
