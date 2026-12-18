@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="google-site-verification" content="NJHihOPoxhMgjlM20nKs-5L0byli69e051ekLOflWjM" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2026 台灣接案報價、勞報單扣繳 10% 與二代健保 2.11% 實拿計算機（含反推報價）</title>
+  <title>台灣接案及兼職薪資計算機｜預扣所得稅、健保補充保費、時薪與反推報價</title>
   <meta name="description" content="免費純瀏覽器台灣自由接案計算機：一鍵試算勞務報酬單 10% 代扣稅、二代健保補充保費 2.11%（支援職業工會免扣）、5% 營業稅發票、實拿時薪，以及「想實拿 X 元該報價多少」反推功能。" />
   <link rel="canonical" href="https://wei1212wei.github.io/tw-freelance-calc/" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="zh_TW" />
-  <meta property="og:title" content="2026 台灣接案勞報單扣繳與二代健保實拿計算機（免費免登入）" />
+  <meta property="og:title" content="台灣接案與兼職實拿計算機（含反推報價）" />
   <meta property="og:description" content="輸入報價秒算 10% 所得稅代扣、2.11% 二代健保、實拿金額與時薪，還可反推「想實拿多少該報價多少」。" />
   <meta property="og:url" content="https://wei1212wei.github.io/tw-freelance-calc/" />
   <script type="application/ld+json">
@@ -32,12 +32,12 @@
       {
         "@type": "Question",
         "name": "台灣個人接案勞務報酬單滿多少錢會預扣 10% 所得稅與 2.11% 二代健保？",
-        "acceptedAnswer": { "@type": "Answer", "text": "一般執行業務或稿費單次給付達 NT$20,010 以上需預扣 10% 所得稅（次年報稅多退少補）；單次給付達 NT$20,000 以上需扣 2.11% 二代健保補充保費，但若已投保職業工會並提供在保證明即可免扣二代健保。" }
+        "acceptedAnswer": { "@type": "Answer", "text": "境內居住者一般執行業務報酬單次達 20,010 元，預扣 10% 所得稅。達 20,000 元按 2.11% 計收健保補充保費，單次計費基數上限 1,000 萬元。給付時具備免扣資格並提供證明者可免扣補充保費。" }
       },
       {
         "@type": "Question",
         "name": "接海外客戶案子（如美國、日本匯款）需要被預扣 10% 嗎？",
-        "acceptedAnswer": { "@type": "Answer", "text": "海外公司並非台灣境內扣繳單位，匯款時通常不會預扣 10% 所得稅或二代健保，但接案者仍需保留匯款水單與合約紀錄，依法於年度報稅時自行申報。" }
+        "acceptedAnswer": { "@type": "Answer", "text": "是否扣繳取決於付款人與所得性質。海外模式假設付款方未代扣，不計外國稅費、匯差及手續費，仍須依個案確認申報義務。" }
       }
     ]
   }
@@ -78,6 +78,9 @@
     .tip { background:rgba(16,185,129,.1); border:1px solid rgba(16,185,129,.35); border-radius:10px; padding:12px 14px; font-size:13px; color:#d1fae5; margin-bottom:16px; }
     .cta-card { background:linear-gradient(135deg,rgba(245,158,11,.15),rgba(16,24,43,.96)); border:1px solid #d97706; border-radius:14px; padding:20px; margin-bottom:32px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; }
     .faq { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px; margin-bottom:36px; }
+    .panel, .stat, label.f, select { min-width:0; }
+    .stat .v { overflow-wrap:anywhere; }
+    .faq a { color:#bae6fd; text-underline-offset:2px; }
     .faq h2 { margin-top:0; font-size:19px; color:#fde68a; }
     .faq h3 { font-size:15px; color:#93c5fd; margin:16px 0 4px; }
     .faq p { margin:0; font-size:14px; color:var(--muted); }
@@ -90,7 +93,7 @@
     <header>
       <a href="#" class="brand">🧮 台灣接案實拿計算機 2026</a>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <a href="https://famous-selkie-e25bf2.netlify.app" target="_blank" rel="noopener" class="btn btn-primary">免費開 PDF 報價單</a>
+        <a href="https://wei1212wei.github.io/invoicelocal/" target="_blank" rel="noopener" class="btn btn-primary">免費開 PDF 報價單</a>
         <a href="https://weiwave3.gumroad.com/l/dpxrvc" target="_blank" rel="noopener" class="btn btn-ghost">免費 $0 接案檢查表</a>
       </div>
     </header>
@@ -109,25 +112,29 @@
       <div class="panel">
         <h2 id="input-heading">1. 輸入專案報價條件</h2>
         <label class="f"><span id="amt-label">專案報價金額（NT$）</span>
-          <input id="amount" type="number" min="0" step="500" value="30000" />
+          <input id="amount" type="number" min="0" max="999999999999" step="1" required value="30000" />
         </label>
         <label class="f">接案收款身分與方式
           <select id="mode">
-            <option value="personal_tw">個人接案（台灣公司／開勞務報酬單）</option>
-            <option value="company_vat">工作室／公司行號（開立三聯式發票 +5% 營業稅）</option>
-            <option value="overseas">海外客戶匯款（美國／日本／Wise，免境內預扣）</option>
+            <option value="personal_tw">個人接案（9A 執行業務／9B 稿費等）</option>
+            <option value="part_time_tw">兼職薪資（50，非所屬投保單位給付）</option>
+            <option value="company_vat">公司行號（未稅報價，開立 5% 應稅發票）</option>
+            <option value="overseas">海外收款（假設付款方未代扣）</option>
           </select>
         </label>
+        <label class="f" id="year-wrap" style="display:none">兼職薪資實際給付年度
+          <select id="payment-year"></select>
+        </label>
         <label class="chk" id="union-wrap">
-          <input id="union" type="checkbox" style="flex:0 0 auto;margin-top:2px;" /> <span>我有投保<strong>職業工會</strong>並可附在保證明（免扣 2.11% 二代健保）</span>
+          <input id="union" type="checkbox" style="flex:0 0 auto;margin-top:2px;" /> <span>給付時已確認符合本筆補充保費免扣資格並有證明（如本人透過職業工會以第二類身分投保）</span>
         </label>
         <label class="f">預估總投入工時（小時，選填用來算實拿時薪）
-          <input id="hours" type="number" min="0" step="1" value="20" />
+          <input id="hours" type="number" min="0" step="any" value="20" />
         </label>
       </div>
 
       <div class="panel">
-        <h2 id="out-heading">2. 試算結果（2026 台灣實務參考）</h2>
+        <h2 id="out-heading">2. 試算結果</h2>
         <div class="stats">
           <div class="stat">
             <div class="k" id="k-main">實際入帳淨額（實拿）</div>
@@ -138,17 +145,17 @@
             <div class="v amber" id="v-second">NT$30,000</div>
           </div>
           <div class="stat">
-            <div class="k">預扣所得稅 10%（≥ NT$20,010 起扣）</div>
+            <div class="k" id="k-tax">預扣所得稅</div>
             <div class="v red" id="v-tax">NT$3,000</div>
           </div>
           <div class="stat">
-            <div class="k">二代健保補充保費 2.11%（≥ NT$20,000）</div>
+            <div class="k" id="k-nhi">健保補充保費</div>
             <div class="v red" id="v-nhi">NT$633</div>
           </div>
         </div>
         <div class="stats" style="margin-bottom:14px;">
           <div class="stat">
-            <div class="k">換算實拿時薪</div>
+            <div class="k" id="k-hourly">換算實拿時薪</div>
             <div class="v blue" id="v-hourly">NT$1,318 / 時</div>
           </div>
           <div class="stat">
@@ -156,13 +163,13 @@
             <div class="v blue" id="v-extra">12.11%</div>
           </div>
         </div>
-        <div class="tip" id="tip-box">
-          💡 <strong>實務省錢提醒：</strong>單次給付達 NT$20,010 才會預扣 10% 所得稅（明年五月綜合所得稅申報時多退少補）；若拆期（例如 50% 訂金＋50% 尾款各 NT$15,000），每次未達門檻可減少當下現金流預扣壓力（仍須依法併入年度所得申報）。
+        <div class="tip" id="tip-box" role="status">
+          依收款方式試算本次入帳金額，全年稅額仍須依個人情況結算。
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
           <a href="https://wei1212wei.github.io/tw-labor-receipt/" class="btn btn-primary">📄 免費生成台灣勞務報酬單 PDF</a>
           <a href="https://wei1212wei.github.io/tw-id-watermark/" class="btn btn-ghost">🛡️ 免費身分證防盜浮水印（去 EXIF）</a>
-          <a href="https://famous-selkie-e25bf2.netlify.app" target="_blank" rel="noopener" class="btn btn-ghost">🧾 InvoiceLocal 雙語 PDF 報價單</a>
+          <a href="https://wei1212wei.github.io/invoicelocal/" target="_blank" rel="noopener" class="btn btn-ghost">🧾 InvoiceLocal 雙語 PDF 報價單</a>
           <a href="https://weiwave3.gumroad.com/l/dpxrvc" target="_blank" rel="noopener" class="btn btn-ghost">🎁 免費 $0 接案防踩雷檢查表</a>
         </div>
       </div>
@@ -181,11 +188,11 @@
     <section class="faq">
       <h2>台灣接案勞報單與二代健保常見問題</h2>
       <h3>1. 單次給付剛好 NT$20,000 會被扣 10% 所得稅嗎？</h3>
-      <p>依規定每次應扣繳稅額不超過 NT$2,000 者免予扣繳，因此執行業務／稿費 10% 扣繳的實務起扣點是 <strong>NT$20,010</strong>；但二代健保補充保費（2.11%）的起扣點是 <strong>NT$20,000（含）</strong>。</p>
+      <p>境內居住者的<a href="https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-q-and-a/national/individual-income-tax/withheld-rule/rule/a7BB6R9">執行業務報酬</a>按 10% 計算，每次應扣繳稅額不超過 2,000 元免扣。單筆 20,000 元免預扣所得稅，一般仍須扣 422 元<a href="https://www.nhi.gov.tw/ch/cp-3283-34642-2589-1.html">健保補充保費</a>。</p>
       <h3>2. 已經在職業工會加保，還要被扣 2.11% 二代健保嗎？</h3>
-      <p>不用！只要請款時附上職業工會開立的「在保證明」影本給發案公司，依健保署規定即可免扣 2.11% 補充保費。</p>
-      <h3>3. 預扣的 10% 所得稅是直接被沒收嗎？</h3>
-      <p>不是，它只是先預繳給國稅局。隔年 5 月申報個人綜合所得稅時，系統會自動把去年被預扣的 10% 計入已繳稅額，多退少補。</p>
+      <p>以給付時的健保身分為準。本人透過職業工會以第二類身分投保，並提供在保證明，可免扣兼職薪資與執行業務收入的補充保費。眷屬不會自動適用，特殊身分請先確認資格。</p>
+      <h3>3. 兼職薪資和接案報酬的門檻一樣嗎？</h3>
+      <p>兼職薪資以實際給付年計算。2026、2027 年達 90,501 元按整筆預扣 5%，健保補充保費分別從 29,500 元及 30,900 元起算。詳見<a href="https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-q-and-a/national/individual-income-tax/withheld-rule/rule/NM11BZY">財政部薪資扣繳規定</a>、<a href="https://www.dot.gov.tw/singlehtml/ch_313?cntId=e0b58bf8365b46069b38672f16e99d41">116 年扣繳表</a>與<a href="https://www.mol.gov.tw/1607/28162/28166/28180/99861/28184/29016/post">勞動部最低工資</a>。</p>
       <p style="margin-top:14px;font-size:12.5px;color:#64748b;">※ 免責聲明：本工具依據台灣常見個人執行業務／稿費勞務報酬扣繳實務設計，僅供報價估算參考，不構成正式稅務或法律意見；稅率與門檻如遇法規調整，請以國稅局與健保署最新公告為準。</p>
     </section>
 
@@ -194,49 +201,63 @@
       <div style="display:flex;gap:14px;flex-wrap:wrap;">
         <a href="https://wei1212wei.github.io/tw-id-watermark/">證件防盜浮水印</a>
         <a href="https://wei1212wei.github.io/tw-labor-receipt/">勞務報酬單 PDF</a>
-        <a href="https://famous-selkie-e25bf2.netlify.app" target="_blank" rel="noopener">InvoiceLocal 免費 PDF 報價單</a>
+        <a href="https://wei1212wei.github.io/invoicelocal/" target="_blank" rel="noopener">InvoiceLocal 免費 PDF 報價單</a>
         <a href="https://github.com/wei1212wei/taiwan-freelance-checklist" target="_blank" rel="noopener">GitHub 防踩雷手冊</a>
       </div>
     </footer>
   </div>
 
   <script type="module">
-    import { calculateForward, calculateReverseQuote } from "./calc.js";
+    import { calculateForward, calculateReverseQuote, PART_TIME, taiwanDate } from "./calc.js?v=1bb40ecc";
 
     let calcMode = "fwd";
     const $ = (id) => document.getElementById(id);
     const fmt = (n) => "NT$" + Math.round(n).toLocaleString("zh-TW");
-
+    const yearSelect = $("payment-year");
+    for (const year of Object.keys(PART_TIME).reverse()) yearSelect.add(new Option(year + " 年", year));
+    yearSelect.value = taiwanDate().slice(0, 4);
+    if (!yearSelect.value) yearSelect.add(new Option("請選擇已公告的給付年度", "", true, true), 0);
     function update() {
       const val = Number($("amount").value) || 0;
       const mode = $("mode").value;
       const hasUnionExemption = $("union").checked;
       const hours = Number($("hours").value) || 0;
 
-      $("union-wrap").style.display = mode === "personal_tw" ? "flex" : "none";
-
-      let res;
-      if (calcMode === "fwd") {
-        $("amt-label").textContent = mode === "company_vat" ? "未稅專案報價金額（NT$）" : "專案報價金額（NT$）";
-        $("k-main").textContent = "實際入帳淨額（實拿）";
-        $("k-second").textContent = mode === "company_vat" ? "含稅 5% 客戶應付總額" : "專案報價總額";
-        res = calculateForward({ grossAmount: val, mode, hasUnionExemption, hours });
-        $("v-main").textContent = fmt(res.netTakeHome);
-        $("v-second").textContent = fmt(res.clientPays);
-      } else {
-        $("amt-label").textContent = "你想「實際入帳淨拿」多少？（NT$）";
-        $("k-main").textContent = "建議最低報價金額";
-        $("k-second").textContent = "扣繳後實際實拿金額";
-        res = calculateReverseQuote({ targetNet: val, mode, hasUnionExemption });
-        res.effectiveHourly = hours > 0 ? Math.round(res.netTakeHome / hours) : 0;
-        $("v-main").textContent = fmt(res.gross);
-        $("v-second").textContent = fmt(res.netTakeHome);
+      const part = mode === "part_time_tw";
+      const invoice = mode === "company_vat";
+      const personal = mode === "personal_tw" || part;
+      const paymentYear = Number(yearSelect.value);
+      $("year-wrap").style.display = part ? "flex" : "none";
+      $("union-wrap").style.display = personal ? "flex" : "none";
+      const reverse = calcMode === "rev";
+      const item = part ? "兼職薪資" : "報價";
+      $("amt-label").textContent = (reverse ? (invoice ? "目標未稅銷售額" : "目標實拿金額") : (invoice ? "未稅報價" : item + "總額")) + "（NT$）";
+      $("k-main").textContent = reverse ? (invoice ? "最低未稅報價" : "建議最低" + item) : (invoice ? "未稅銷售額" : "實際入帳淨額（實拿）");
+      $("k-second").textContent = invoice ? "含稅客戶應付總額" : (reverse ? "預計實拿金額" : item + "總額");
+      $("k-hourly").textContent = invoice ? "未稅每小時收入" : "換算實拿時薪";
+      $("k-tax").textContent = invoice ? "營業稅（5%）" : "預扣所得稅";
+      $("k-nhi").textContent = "健保補充保費";
+      $("k-extra").textContent = invoice ? "營業稅率" : "本次預扣總比例";
+      if (!$("amount").validity.valid || !$("hours").validity.valid || (part && !PART_TIME[paymentYear])) {
+        for (const k of ["main", "second", "tax", "nhi", "hourly", "extra"]) $("v-" + k).textContent = "—";
+        $("tip-box").textContent = part && !PART_TIME[paymentYear] ? "請選擇有扣繳資料的給付年度。" : "請填寫 0 至 999,999,999,999 的整數金額，工時不可為負。";
+        return;
       }
-
+      const options = { mode, paymentYear, hasUnionExemption, hours };
+      const res = reverse ? calculateReverseQuote({ ...options, targetNet: val }) : calculateForward({ ...options, grossAmount: val });
+      $("v-main").textContent = fmt(reverse ? res.gross : res.netTakeHome);
+      $("v-second").textContent = fmt(reverse && !invoice ? res.netTakeHome : res.clientPays);
+      if (personal) {
+        $("k-tax").textContent = `預扣所得稅 ${part ? 5 : 10}%（達 ${fmt(res.taxThreshold)}）`;
+        $("k-nhi").textContent = hasUnionExemption ? "健保補充保費（免扣）" : `健保 2.11%（達 ${fmt(res.nhiThreshold)}）`;
+        $("tip-box").textContent = (part ? paymentYear + " 年兼職薪資。" : "境內居住者執行業務報酬。") +
+          "以單次給付試算，達門檻按整筆計算。健保單次計費基數上限 1,000 萬元。預扣所得稅可於結算時抵繳。";
+      } else {
+        $("tip-box").textContent = invoice ? "按未稅銷售額計算 5% 營業稅，對外定價請標示含稅總額。未扣成本與所得稅。" : "假設付款方未代扣。未計外國稅費、匯差與手續費，仍須依個案確認申報義務。";
+      }
       $("v-tax").textContent = mode === "company_vat" ? ("+" + fmt(res.vatAdded) + " 營業稅") : fmt(res.taxWithheld);
       $("v-nhi").textContent = fmt(res.nhiWithheld);
       $("v-hourly").textContent = hours > 0 ? (fmt(res.effectiveHourly) + " / 時") : "請填工時";
-      $("k-extra").textContent = mode === "company_vat" ? "營業稅率（外加）" : "本次預扣總比例";
       $("v-extra").textContent = mode === "company_vat" ? "5.00%" : ((res.totalDeductionRate * 100).toFixed(2) + "%");
     }
 
@@ -252,8 +273,8 @@
       $("tab-fwd").classList.remove("active");
       update();
     });
-    ["amount", "mode", "union", "hours"].forEach((id) => $(id).addEventListener("input", update));
-    ["mode", "union"].forEach((id) => $(id).addEventListener("change", update));
+    ["amount", "mode", "union", "hours", "payment-year"].forEach((id) => $(id).addEventListener("input", update));
+    ["mode", "union", "payment-year"].forEach((id) => $(id).addEventListener("change", update));
     update();
   </script>
 </body>
